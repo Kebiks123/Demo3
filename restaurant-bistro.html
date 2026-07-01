@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Koperek — Modern Polish Bistro &amp; Wine Bar in Poznań</title>
+<meta name="description" content="Koperek is a seven-table, wood-fired bistro near Poznań's Old Market Square. Seasonal Polish plates, natural wine, and a menu that changes with the market.">
+<meta name="theme-color" content="#16261E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%2316261E'/%3E%3Ccircle cx='50' cy='50' r='14' fill='%23CC9A3D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Work+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-deep:#16261E;
+    --green:#1E3027;
+    --cream:#F5EEDD;
+    --cream-soft:#EFE3C6;
+    --gold:#CC9A3D;
+    --gold-deep:#A87B25;
+    --rust:#B5482B;
+    --ink:#211A12;
+    --ink-soft:#5C5444;
+    --font-display:'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-body:'Work Sans', 'Segoe UI', Tahoma, sans-serif;
+    --container:1180px;
+  }
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    margin:0; background:var(--cream); color:var(--ink);
+    font-family:var(--font-body); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  svg{ display:block; max-width:100%; }
+  a{ color:inherit; }
+  ul{ margin:0; padding:0; list-style:none; }
+  h1,h2,h3{ font-family:var(--font-display); font-weight:600; margin:0 0 .5em; color:var(--ink); }
+  p{ margin:0 0 1em; }
+  .container{ width:100%; max-width:var(--container); margin:0 auto; padding:0 1.5rem; }
+  section{ scroll-margin-top:78px; }
+
+  .skip-link{ position:absolute; left:-999px; background:var(--gold-deep); color:#fff; padding:.75em 1.25em; border-radius:0 0 6px 0; z-index:200; }
+  .skip-link:focus{ left:0; top:0; }
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:.5em;
+    font-family:var(--font-body); font-weight:600; font-size:.95rem;
+    padding:.95em 2em; border-radius:30px; border:1px solid transparent;
+    cursor:pointer; text-decoration:none; transition:transform .25s ease, box-shadow .25s ease, background-color .25s ease, color .25s ease;
+  }
+  .btn-primary{ background:var(--gold); color:var(--green-deep); }
+  .btn-primary:hover, .btn-primary:focus-visible{ background:#E0B254; transform:translateY(-2px); box-shadow:0 12px 24px -12px rgba(204,154,61,.6); }
+  .btn-outline{ background:transparent; color:var(--cream); border-color:rgba(245,238,221,.5); }
+  .btn-outline:hover, .btn-outline:focus-visible{ background:var(--cream); color:var(--green-deep); transform:translateY(-2px); }
+  .btn-dark{ background:var(--green-deep); color:var(--cream); }
+  .btn-dark:hover{ background:var(--green); transform:translateY(-2px); }
+  .btn:focus-visible{ outline:2px solid var(--gold-deep); outline-offset:3px; }
+
+  .eyebrow{ display:inline-flex; align-items:center; gap:.5em; font-weight:700; font-size:.74rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-deep); margin-bottom:.9em; }
+  .eyebrow::before{ content:''; width:18px; height:1px; background:var(--gold-deep); }
+  .section-head{ max-width:620px; margin:0 0 2.75rem; }
+  .section-head.center{ margin-left:auto; margin-right:auto; text-align:center; }
+  .section-head h2{ font-size:clamp(1.9rem, 1.5rem + 1.6vw, 2.9rem); font-style:italic; }
+  .section-head p{ color:var(--ink-soft); font-size:1.05rem; }
+
+  .reveal{ transition:opacity .7s ease, transform .7s ease; }
+  .reveal.is-pre{ opacity:0; transform:translateY(26px); }
+
+  /* Header */
+  .site-header{ position:sticky; top:0; z-index:100; background:var(--green-deep); border-bottom:1px solid transparent; transition:border-color .3s ease, box-shadow .3s ease; }
+  .site-header.is-scrolled{ border-color:rgba(204,154,61,.35); box-shadow:0 10px 30px -20px rgba(0,0,0,.6); }
+  .nav-wrap{ display:flex; align-items:center; justify-content:space-between; padding:1.05rem 0; }
+  .logo{ display:inline-flex; align-items:center; gap:.55rem; text-decoration:none; font-family:var(--font-display); font-style:italic; font-weight:600; font-size:1.55rem; color:var(--cream); }
+  .logo svg{ width:20px; height:20px; color:var(--gold); }
+  .nav-links{ display:none; align-items:center; gap:2.1rem; }
+  .nav-links a{ text-decoration:none; font-size:.92rem; font-weight:500; color:var(--cream-soft); transition:color .2s ease; }
+  .nav-links a:hover, .nav-links a:focus-visible{ color:var(--gold); }
+  .nav-cta{ display:none; }
+  .nav-toggle{ display:flex; flex-direction:column; justify-content:center; gap:5px; width:42px; height:42px; border:1px solid rgba(245,238,221,.3); border-radius:50%; background:transparent; cursor:pointer; padding:0; }
+  .nav-toggle span{ display:block; width:16px; height:1px; background:var(--cream); margin:0 auto; transition:transform .3s ease, opacity .3s ease; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1){ transform:translateY(6px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2){ opacity:0; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3){ transform:translateY(-6px) rotate(-45deg); }
+  .mobile-menu{ max-height:0; overflow:hidden; background:var(--green-deep); transition:max-height .35s ease; }
+  .mobile-menu.is-open{ max-height:420px; }
+  .mobile-menu ul{ padding:.5rem 1.5rem 1.8rem; display:flex; flex-direction:column; gap:1.1rem; }
+  .mobile-menu a{ text-decoration:none; font-size:1.05rem; color:var(--cream); }
+  .mobile-menu .btn{ width:100%; margin-top:.4rem; }
+  body.no-scroll{ overflow:hidden; }
+
+  /* Hero */
+  .hero{ background:var(--green-deep); color:var(--cream); padding:4.5rem 0 0; position:relative; overflow:hidden; }
+  .hero::before{
+    content:''; position:absolute; inset:0; opacity:.5;
+    background:radial-gradient(circle at 85% 15%, rgba(204,154,61,.18), transparent 55%), radial-gradient(circle at 10% 85%, rgba(181,72,43,.14), transparent 50%);
+  }
+  .hero-inner{ position:relative; text-align:center; max-width:760px; margin:0 auto; padding-bottom:4rem; }
+  .hero-badge{ display:inline-block; font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); border:1px solid rgba(204,154,61,.45); padding:.5em 1.1em; border-radius:30px; margin-bottom:1.6rem; }
+  .hero h1{ color:var(--cream); font-size:clamp(2.3rem, 1.7rem + 3vw, 4.2rem); line-height:1.1; }
+  .hero h1 em{ color:var(--gold); }
+  .hero-sub{ font-size:1.12rem; color:var(--cream-soft); max-width:48ch; margin-left:auto; margin-right:auto; }
+  .hero-actions{ display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; margin-top:2rem; }
+
+  .wave{ display:block; width:100%; height:auto; position:relative; }
+
+  /* Marquee */
+  .marquee{ overflow:hidden; background:var(--gold); padding:.85rem 0; }
+  .marquee-track{ display:flex; width:max-content; }
+  @media (prefers-reduced-motion: no-preference){ .marquee-track{ animation:marquee 30s linear infinite; } }
+  @keyframes marquee{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
+  .marquee-track span{ display:inline-flex; align-items:center; white-space:nowrap; padding:0 1.1rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; font-size:.82rem; color:var(--green-deep); }
+  .marquee-track span::after{ content:'\2022'; margin-left:1.1rem; opacity:.55; }
+
+  /* Menu */
+  .menu-section{ padding:5.5rem 0; }
+  .menu-columns{ display:grid; gap:3rem; grid-template-columns:1fr; }
+  .menu-cat h3{ font-style:italic; font-size:1.5rem; color:var(--green-deep); display:flex; align-items:center; gap:.7rem; }
+  .menu-cat h3::after{ content:''; flex:1; height:1px; background:var(--cream-soft); border-bottom:2px solid var(--gold); max-width:60px; }
+  .menu-item{ margin-bottom:1.4rem; }
+  .mi-row{ display:flex; align-items:baseline; gap:.5rem; }
+  .mi-name{ font-weight:600; font-size:1.02rem; white-space:nowrap; }
+  .mi-leader{ flex:1; border-bottom:1px dotted #B8AA85; margin-bottom:.3em; }
+  .mi-price{ font-family:var(--font-display); font-weight:600; color:var(--rust); white-space:nowrap; }
+  .mi-desc{ color:var(--ink-soft); font-size:.88rem; margin:.3rem 0 0; font-style:italic; }
+
+  /* About */
+  .about{ background:var(--cream-soft); padding:5.5rem 0; }
+  .about-grid{ display:grid; gap:3rem; grid-template-columns:1fr; }
+  .stat-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:1.2rem; }
+  .stat-box{ background:var(--cream); border:1px solid #E2D4AE; border-radius:6px; padding:1.4rem 1rem; text-align:center; }
+  .stat-box strong{ display:block; font-family:var(--font-display); font-size:1.7rem; color:var(--green-deep); }
+  .stat-box span{ font-size:.78rem; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em; }
+  .about-copy blockquote{ font-family:var(--font-display); font-style:italic; font-size:1.5rem; color:var(--green-deep); margin:1.6rem 0; line-height:1.4; position:relative; padding-left:1.4rem; border-left:3px solid var(--gold); }
+  .about-copy cite{ display:block; font-style:normal; font-size:.85rem; color:var(--ink-soft); margin-top:.6rem; }
+  .why-list{ margin-top:2rem; display:grid; gap:1.5rem; }
+  .why-item{ display:flex; gap:1.1rem; align-items:flex-start; }
+  .why-num{ font-family:var(--font-display); font-style:italic; font-size:1.6rem; color:var(--gold-deep); flex:none; width:2.4rem; }
+  .why-item h4{ margin:0 0 .25rem; font-size:1.02rem; }
+  .why-item p{ margin:0; color:var(--ink-soft); font-size:.94rem; }
+
+  /* Reviews */
+  .reviews{ padding:5.5rem 0; }
+  .review-grid{ display:grid; grid-template-columns:1fr; gap:1.6rem; }
+  .r-card{ position:relative; background:var(--cream-soft); border-radius:6px; padding:2.6rem 2rem 2rem; }
+  .r-card::before{ content:'\201C'; position:absolute; top:.2rem; left:1.2rem; font-family:var(--font-display); font-size:4rem; color:var(--gold); opacity:.55; line-height:1; }
+  .r-card p{ position:relative; font-size:1rem; color:var(--ink); margin-top:.5rem; }
+  .r-name{ font-weight:700; font-size:.92rem; margin-top:1.2rem; }
+  .r-meta{ font-size:.8rem; color:var(--ink-soft); }
+
+  /* CTA banner */
+  .cta-banner{ background:var(--green-deep); color:var(--cream); padding:4rem 0; text-align:center; position:relative; overflow:hidden; }
+  .cta-banner h2{ color:var(--cream); font-style:italic; font-size:clamp(1.7rem, 1.4rem + 1.4vw, 2.5rem); margin-bottom:.5rem; }
+  .cta-banner p{ color:var(--cream-soft); margin-bottom:1.6rem; }
+
+  /* Footer */
+  footer{ background:var(--green-deep); color:var(--cream-soft); padding:1rem 0 1.8rem; border-top:1px solid rgba(204,154,61,.2); }
+  .footer-grid{ display:grid; gap:2.6rem; grid-template-columns:1fr; padding:4rem 0 2.8rem; }
+  .footer-about .logo{ color:var(--cream); }
+  .footer-about p{ color:var(--cream-soft); opacity:.8; max-width:32ch; margin-top:1rem; font-size:.92rem; }
+  .footer-social{ display:flex; gap:1.2rem; margin-top:1.2rem; }
+  .footer-social a{ text-decoration:underline; text-underline-offset:3px; color:var(--gold); font-size:.88rem; }
+  footer h4{ font-family:var(--font-display); font-style:italic; font-weight:600; font-size:1.05rem; color:var(--cream); margin-bottom:1.1rem; }
+  .footer-links li{ margin-bottom:.7rem; }
+  .footer-links a{ text-decoration:none; color:var(--cream-soft); opacity:.85; font-size:.94rem; }
+  .footer-links a:hover{ color:var(--gold); opacity:1; }
+  .footer-contact li{ margin-bottom:.8rem; font-size:.94rem; color:var(--cream-soft); opacity:.85; }
+  .footer-contact a{ text-decoration:none; color:var(--cream-soft); }
+  .hours-table{ width:100%; border-collapse:collapse; font-size:.92rem; }
+  .hours-table td{ padding:.4rem 0; color:var(--cream-soft); opacity:.85; border-bottom:1px solid rgba(245,238,221,.12); }
+  .hours-table td:last-child{ text-align:right; color:var(--cream); opacity:1; }
+  .footer-bottom{ border-top:1px solid rgba(245,238,221,.12); padding-top:1.6rem; text-align:center; font-size:.82rem; color:var(--cream-soft); opacity:.6; }
+
+  @media (min-width:640px){
+    .review-grid{ grid-template-columns:repeat(2,1fr); }
+    .footer-grid{ grid-template-columns:repeat(2,1fr); }
+  }
+  @media (min-width:780px){
+    .nav-links{ display:flex; }
+    .nav-cta{ display:inline-flex; }
+    .nav-toggle{ display:none; }
+    .mobile-menu{ display:none; }
+  }
+  @media (min-width:900px){
+    .menu-columns{ grid-template-columns:repeat(2,1fr); column-gap:3rem; }
+    .about-grid{ grid-template-columns:.85fr 1.15fr; align-items:center; }
+  }
+  @media (min-width:1024px){
+    .review-grid{ grid-template-columns:repeat(3,1fr); }
+    .footer-grid{ grid-template-columns:2fr 1fr 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a href="#main" class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M12 21V9"/><path d="M12 13c-3-.5-5-2.5-5-6 3 0 5 1.5 6 4"/><path d="M12 10c3-.5 5-2.5 5-6-3 0-5 1.5-6 4"/></svg>
+      Koperek
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Visit</a>
+    </nav>
+    <a href="#contact" class="btn btn-primary nav-cta">Reserve a Table</a>
+    <button class="nav-toggle" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobile-menu">
+    <ul>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Visit</a></li>
+      <li><a href="#contact" class="btn btn-primary">Reserve a Table</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container hero-inner">
+      <span class="hero-badge reveal is-pre">Open Today Until 22:00 · Stary Rynek, Poznań</span>
+      <h1 class="reveal is-pre">Honest plates from a tiny <em>Poznań</em> kitchen.</h1>
+      <p class="hero-sub reveal is-pre">Koperek reworks the dishes your babcia made — pierogi, kisiel, kasza — with better butter and bigger flavor. Seven tables, one wood-fired hearth, no freezer in sight.</p>
+      <div class="hero-actions reveal is-pre">
+        <a href="#contact" class="btn btn-primary">Reserve a Table</a>
+        <a href="#menu" class="btn btn-outline">View the Menu</a>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1200 80" preserveAspectRatio="none"><path d="M0,40 C200,80 400,0 600,40 C800,80 1000,0 1200,40 L1200,80 L0,80 Z" style="fill:var(--cream)"/></svg>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Wood-Fired</span><span>Beetroot</span><span>Wild Mushroom</span><span>Sour Cherry</span><span>Dill</span><span>Confit Duck</span><span>Rye</span><span>Natural Wine</span>
+      <span>Wood-Fired</span><span>Beetroot</span><span>Wild Mushroom</span><span>Sour Cherry</span><span>Dill</span><span>Confit Duck</span><span>Rye</span><span>Natural Wine</span>
+    </div>
+  </div>
+
+  <section class="menu-section" id="menu">
+    <div class="container">
+      <div class="section-head center reveal is-pre">
+        <span class="eyebrow">The Menu</span>
+        <h2>Rewritten with the seasons</h2>
+        <p>This list changes roughly every three weeks. What you see here is what's good right now.</p>
+      </div>
+      <div class="menu-columns">
+        <div>
+          <div class="menu-cat reveal is-pre">
+            <h3>Starters</h3>
+            <div class="menu-item">
+              <div class="mi-row"><span class="mi-name">Beetroot tartare, smoked curd</span><span class="mi-leader"></span><span class="mi-price">28 zł</span></div>
+              <p class="mi-desc">Rye crisps, pickled shallot, dill oil.</p>
+            </div>
+            <div class="menu-item">
+              <div class="mi-row"><span class="mi-name">Confit duck croquettes</span><span class="mi-leader"></span><span class="mi-price">34 zł</span></div>
+              <p class="mi-desc">Sour cherry mustard, crackling crumb.</p>
+            </div>
+            <div class="menu-item">
+              <div class="mi-row"><span class="mi-name">Charred leek, brown butter</span><span class="mi-leader"></span><span class="mi-price">26 zł</span></div>
+              <p class="mi-desc">Toasted hazelnuts, aged vinegar.</p>
+            </div>
+          </div>
+          <div class="menu-cat reveal is-pre" style="margin-top:2.5rem;">
+            <h3>Desserts</h3>
+            <div class="menu-item">
+              <div class="mi-row"><span class="mi-name">Sour cherry kisiel</span><span class="mi-leader"></span><span class="mi-price">22 zł</span></div>
+              <p class="mi-desc">Vanilla cream, toasted oats.</p>
+            </div>
+            <div class="menu-item">
+              <div class="mi-row"><span class="mi-name">"Miodownik" honey layer cake</span><span class="mi-leader"></span><span class="mi-price">24 zł</span></div>
+              <p class="mi-desc">Six layers, made every other day.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="menu-cat reveal is-pre">
+            <h3>Mains</h3>
+            <div class="menu-item">
+              <div class="mi-row"><span class="mi-name">Wood-fired pierogi, wild mushroom</span><span class="mi-leader"></span><span class="mi-price">38 zł</span></div>
+              <p class="mi-desc">Nine pieces, thyme butter, hand-pleated each morning.</p>
+            </div>
+            <div class="menu-item">
+              <div class="mi-row"><span class="mi-name">Slow-roast pork cheek</span><span class="mi-leader"></span><span class="mi-price">54 zł</span></div>
+              <p class="mi-desc">Celeriac purée, roasted apple, jus.</p>
+            </div>
+            <div class="menu-item">
+              <div class="mi-row"><span class="mi-name">Pan-seared trout, dill beurre blanc</span><span class="mi-leader"></span><span class="mi-price">58 zł</span></div>
+              <p class="mi-desc">New potatoes, brown butter crumb.</p>
+            </div>
+            <div class="menu-item">
+              <div class="mi-row"><span class="mi-name">Smoked beetroot risotto</span><span class="mi-leader"></span><span class="mi-price">44 zł</span></div>
+              <p class="mi-desc">Aged sheep cheese, crisp sage.</p>
+            </div>
+          </div>
+          <div class="menu-cat reveal is-pre" style="margin-top:2.5rem;">
+            <h3>To Drink</h3>
+            <div class="menu-item">
+              <div class="mi-row"><span class="mi-name">Natural wine, glass</span><span class="mi-leader"></span><span class="mi-price">26 zł</span></div>
+              <p class="mi-desc">List changes weekly, ask your server.</p>
+            </div>
+            <div class="menu-item">
+              <div class="mi-row"><span class="mi-name">Sour cherry kompot, bottle</span><span class="mi-leader"></span><span class="mi-price">14 zł</span></div>
+              <p class="mi-desc">House-made, no added sugar.</p>
+            </div>
+            <div class="menu-item">
+              <div class="mi-row"><span class="mi-name">Filter coffee</span><span class="mi-leader"></span><span class="mi-price">14 zł</span></div>
+              <p class="mi-desc">Beans roasted here in Poznań.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="stat-grid">
+        <div class="stat-box reveal is-pre"><strong>2021</strong><span>Founded</span></div>
+        <div class="stat-box reveal is-pre"><strong>7</strong><span>Tables Only</span></div>
+        <div class="stat-box reveal is-pre"><strong>3 wk</strong><span>Menu Rotation</span></div>
+        <div class="stat-box reveal is-pre"><strong>100%</strong><span>Wood-Fired</span></div>
+      </div>
+      <div class="about-copy">
+        <span class="eyebrow">About Koperek</span>
+        <h2 style="font-style:italic;">A kitchen built around one hearth and one Tuesday market stall.</h2>
+        <p>Bartek Nowicki spent four years cooking over open fire in Copenhagen before coming home to Poznań. In 2021 he opened Koperek two streets off the Old Market Square — seven tables, one wood-fired hearth, no freezer on site. Vegetables arrive twice a week from Gospodarstwo Zielona Dolina, a small farm outside the city he's bought from since week one.</p>
+        <blockquote>"We rewrite the menu when the market does, not when we get bored of writing specials."<cite>— Bartek Nowicki, Chef &amp; Owner</cite></blockquote>
+        <div class="why-list">
+          <div class="why-item reveal is-pre">
+            <span class="why-num">01</span>
+            <div><h4>Live-fire kitchen</h4><p>Everything is finished over oak coals, even the beetroot.</p></div>
+          </div>
+          <div class="why-item reveal is-pre">
+            <span class="why-num">02</span>
+            <div><h4>The menu moves with the market</h4><p>Rewritten roughly every three weeks around what our stall has that morning.</p></div>
+          </div>
+          <div class="why-item reveal is-pre">
+            <span class="why-num">03</span>
+            <div><h4>Seven tables, no more</h4><p>No banquet hall, no bus-in groups. Book ahead, especially on weekends.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews" id="reviews">
+    <div class="container">
+      <div class="section-head center reveal is-pre">
+        <span class="eyebrow">From Our Guests</span>
+        <h2>Worth the wait for a table</h2>
+      </div>
+      <div class="review-grid">
+        <div class="r-card reveal is-pre">
+          <p>Booked for four people on a Friday two weeks out — that's how far ahead you need to plan now. The pierogi alone justified the wait.</p>
+          <div class="r-name">Agnieszka M.</div>
+          <div class="r-meta">Regular, Friday dinners</div>
+        </div>
+        <div class="r-card reveal is-pre">
+          <p>I grew up eating my grandmother's kisiel and was ready to be disappointed. I wasn't. Bartek's version is better, and I'll never admit that to my mother.</p>
+          <div class="r-name">Łukasz P.</div>
+          <div class="r-meta">First-time guest</div>
+        </div>
+        <div class="r-card reveal is-pre">
+          <p>Tiny room, open kitchen — you can watch them work the coals from half the tables. Loud on weekends, which is part of the fun. Go on a Tuesday if you want to actually talk.</p>
+          <div class="r-name">Dorota W.</div>
+          <div class="r-meta">Regular, lunch breaks</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="container reveal is-pre">
+      <h2>Seven tables. Book before they're gone.</h2>
+      <p>We hold the line at seven tables on purpose — reserve ahead, especially Thursday through Saturday.</p>
+      <a href="#contact" class="btn btn-primary">Reserve a Table</a>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <a href="#main" class="logo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M12 21V9"/><path d="M12 13c-3-.5-5-2.5-5-6 3 0 5 1.5 6 4"/><path d="M12 10c3-.5 5-2.5 5-6-3 0-5 1.5-6 4"/></svg>
+          Koperek
+        </a>
+        <p>A seven-table, wood-fired bistro two streets from Poznań's Old Market Square.</p>
+        <div class="footer-social">
+          <a href="#">Instagram</a>
+          <a href="#">Facebook</a>
+        </div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul class="footer-links">
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#about">About Koperek</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Find Us</h4>
+        <ul class="footer-contact">
+          <li>ul. Wrocławska 9<br>61-772 Poznań</li>
+          <li><a href="tel:+48612223344">+48 61 222 33 44</a></li>
+          <li><a href="mailto:stol@koperek.pl">stol@koperek.pl</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <table class="hours-table">
+          <tr><td>Tue – Sat</td><td>13:00 – 22:00</td></tr>
+          <tr><td>Sunday</td><td>13:00 – 17:00</td></tr>
+          <tr><td>Monday</td><td>Closed</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="footer-bottom">© <span id="year"></span> Koperek Bistro. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var header = document.querySelector('.site-header');
+  var onScroll = function(){
+    if (window.scrollY > 10) header.classList.add('is-scrolled');
+    else header.classList.remove('is-scrolled');
+  };
+  window.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  var toggle = document.querySelector('.nav-toggle');
+  var menu = document.getElementById('mobile-menu');
+  toggle.addEventListener('click', function(){
+    var open = menu.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.classList.toggle('no-scroll', open);
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      menu.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('no-scroll');
+    });
+  });
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var revealEls = document.querySelectorAll('.reveal');
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    revealEls.forEach(function(el, i){
+      el.classList.add('is-pre');
+      el.style.transitionDelay = (i % 3 * 0.1) + 's';
+    });
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.remove('is-pre');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold:0.15, rootMargin:'0px 0px -40px 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
+
+  var yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
